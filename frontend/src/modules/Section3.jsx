@@ -1,0 +1,6 @@
+
+export default function Section3() {
+  return (
+<section className="split"><div><div className="eyebrow">The science of thinking</div><h2>What if you could notice a thought before acting on it?</h2><p>Metacognition simply means noticing how you think and adjusting your approach when needed. For example, instead of assuming “I am bad at this”, you can ask what you have tried, what worked and what to try next. Our classes also explore emotions, beliefs, habits and philosophy.</p><p>Our wider programme also explores emotional regulation, awareness of body signals and philosophy, distinguishing these from metacognition itself.</p><a href="https://doi.org/10.1037/0003-066X.34.10.906">Read John Flavell’s foundational paper ↗</a></div><div className="tile"><h3>Try the OSCAR cycle</h3><details open><summary>Observe</summary><p>What am I thinking or feeling right now?</p></details><details><summary>Separate</summary><p>What are the facts, and what is my interpretation?</p></details><details><summary>Challenge</summary><p>What evidence might change my view?</p></details><details><summary>Act</summary><p>What response aligns with my values?</p></details><details><summary>Reflect</summary><p>What did I learn from the outcome?</p></details><p className="small muted">A proposed teaching framework, not a validated clinical model.</p></div></section>
+  );
+}

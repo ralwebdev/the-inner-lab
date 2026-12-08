@@ -1,0 +1,8 @@
+import { useState } from 'react';
+import { useMedia } from './MediaContext';
+import { youtubeEmbed } from './mediaConfig';
+export default function MediaPreview() {
+  const { update } = useMedia(); const [slot, setSlot] = useState('photoSlot'); const [file, setFile] = useState(null); const [url, setUrl] = useState(''); const [status, setStatus] = useState('');
+  function preview() { try { if (url) update(slot, { youtube: youtubeEmbed(url) }); else if (file && file.type.startsWith('image/')) update(slot, { file }); else throw new Error('Choose an image or enter a YouTube link.'); setStatus('Preview added for this session.'); } catch (error) { setStatus(error.message); } }
+  return <details><summary>Preview media (site owner)</summary><p className="small">Preview an image from your device or a YouTube video. Changes are temporary; publish permanent media using the configuration in the application source.</p><label>Media slot<select id="mediaTarget" value={slot} onChange={e => setSlot(e.target.value)}><option value="photoSlot">Instructor</option><option value="videoSlot">Introduction</option><option value="classSlot">Classroom</option><option value="testimonialSlot">Testimonials</option></select></label><label>Image file<input accept="image/*" id="mediaFile" type="file" onChange={e => setFile(e.target.files[0] || null)} /></label><label>YouTube link<input id="mediaUrl" placeholder="https://www.youtube.com/watch?v=..." type="url" value={url} onChange={e => setUrl(e.target.value)} /></label><button onClick={preview}>Preview media</button><p id="mediaStatus" role="status">{status}</p></details>;
+}
