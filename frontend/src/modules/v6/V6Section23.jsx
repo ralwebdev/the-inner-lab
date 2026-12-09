@@ -1,0 +1,2 @@
+import Curriculum from '../Curriculum';
+export default function V6Section23() {  return (<div className="band"><section id="curriculum"><div className="eyebrow">The learning journey</div><h2>What you will actually learn.</h2><p>Start with eight foundational topics, add four practical topics in Professional, or explore all twenty in Mastery. Explore the programme syllabus and sample activities. Selected practice content requires complimentary registration or Inner Circle access.</p><Curriculum /></section></div>); }

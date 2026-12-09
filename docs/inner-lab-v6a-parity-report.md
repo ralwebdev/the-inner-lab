@@ -1,0 +1,21 @@
+# v6a parity report
+
+The user selected `inner-lab-v6a 1.html` as the reference. Statuses below distinguish implementation from verification; the source itself is a local prototype and does not implement real authentication or membership payment.
+
+| Section / Feature | HTML Reference | React Implementation | Status | Remarks |
+|---|---|---|---|---|
+| Header, hero and anchors | Expanded navigation, hero and image | v6a styles, text and extracted image | Fully Matched | Initial viewport compared at 375, 768, 1280 and 1920 px; mobile menu tested |
+| Pathways and eight stages | Six routes, stage filtering and links | React route and stage state | Partially Matched | Principal navigation implemented; full interactive visual comparison pending |
+| Atlas | Twenty searchable/filterable pillars with local completion and access teasers | React filters, gating, reflections and local progress | Partially Matched | Filter and completion tested; locked teaser presentation and some card details differ |
+| Learning Lab | Ten searchable illustrated lessons and completion flags | Extracted React lesson components, search and flags | Partially Matched | Search layout updated after comparison; detailed lesson interactions not all manually checked |
+| Practice Lab | Seven worksheets, motivation, sliders, timer and downloads | Seven exercises with local completion, specialised controls, workbook and downloads | Partially Matched | Main flows implemented; exact worksheet layout and all values require manual regression |
+| Crossroads and Scenario Lab | Ten dilemmas and 30 fact-or-story scenarios with tier gates | React selection, answers, feedback and gates | Partially Matched | Scenario feedback tested; gate teaser styling and all cases not fully compared |
+| Discovery and seven-day challenge | Six ratings, gated profile, daily completion | Six-rating form, profile bars, preview unlock and local day flags | Partially Matched | Profile registration presentation differs; answers remain in memory only |
+| Visual insights and scientific content | Thirteen visuals and explanatory content | Embedded images extracted and educational text migrated | Partially Matched | Loaded images checked; every illustration and zoom not manually verified |
+| Curriculum and offers | Tiered curriculum and programme content | v6a sections, programme filters and preview gates | Partially Matched | Basic filters tested; v6a gated teaser design differs |
+| Temporary media preview | Temporary image/YouTube media slots | Existing preview components and source configuration retained | Partially Matched | Existing embed regression test passed; local file preview not manually checked |
+| Enquiries and preview registration | Prototype stores names, email, profile and optional contact locally | Existing Google Sheets service; preview access after a successful enquiry | Intentionally Different | Explicit consent; selected interest is saved as topic; profile/phone/plan go into the existing learning-goal field; private reflections never submitted |
+| Existing resources and footer | Reference gates worksheets and shows local-registration clearing notice | Existing downloadable worksheets remain available; previously removed footer notice remains absent | Intentionally Different | Preserves existing working resources, earlier user instruction and accurate Sheets privacy messaging |
+| Paid access | Simulated membership gate | Membership interest enquiry; no entitlement granted | Backend Dependent | Real payments, secure authentication and membership entitlement require a backend |
+
+Headless Chrome compared initial viewports at the four requested widths. At the time of comparison 375, 1280 and 1920 screenshots were pixel-identical; 768 had a small pixel difference. Later scrolled views exposed a lesson-search layout discrepancy, which was corrected; complete visual parity has not been established. Browser checks found no document-wide horizontal overflow at those widths, no missing local anchor targets, and no broken *loaded* images. Lazy images outside the tested viewport, browser back/forward, download files and live Google Sheets registration were not fully tested. No changes were deployed.

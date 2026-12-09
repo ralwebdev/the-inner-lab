@@ -1,5 +1,7 @@
 # v4 change analysis
 
+> Subsequent update: the user selected v6a as the source of truth. See [the v6a change analysis](inner-lab-v6a-change-analysis.md) for the current comparison.
+
 The repository has no Git metadata, so status and commit history are unavailable. The existing React app is a single public route with fragment navigation, a dialog context, local reflection and resources, a curriculum filter and a Google Sheets enquiry service. The original reference and `.env` are retained. v4 contains no external scripts, fonts, or actual media assets; its media slots are placeholders and temporary previews.
 
 | Module / Section | Existing React Implementation | Updated HTML | Change Type | Affected Files | Required Action |

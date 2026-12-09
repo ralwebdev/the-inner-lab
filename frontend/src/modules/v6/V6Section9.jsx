@@ -1,0 +1,2 @@
+import { PreviewRegistration } from './LearningSections';
+export default function V6Section9() {  return (<section aria-label="Continue your learning"><div className="lead-band"><div><div className="eyebrow">Continue your learning</div><h3>Knowledge becomes useful when you practise it.</h3><p>Unlock the complimentary guided tools, or explore Inner Circle for the complete learning experience.</p><a href="#membership" style={{color:"#f5d6a7",fontWeight:"600"}}>Explore membership →</a></div><PreviewRegistration /></div></section>); }

@@ -1,5 +1,7 @@
 # v4 implementation report
 
+> Subsequent update: see [the v6a implementation report](inner-lab-v6a-implementation-report.md) for the current implementation.
+
 The existing React project now uses the v4 content, section sequence, title and CSS. The update adds audience-specific challenges and exercises, three media preview slots plus a testimonial slot, introductory offer and learner sections, and detailed curriculum data with the Professional plan selected initially. Navigation and the existing public/fallback routes are retained. Reflection, downloadable worksheets and Google Sheets enquiry handling are retained. There are no backend changes or added dependencies. The v4 local-only footer and enquiry behavior intentionally remain different because the application has a working integration and the user previously removed the footer notice.
 
 Affected modules: site content, offerings, audience engagement, curriculum, media and existing shared dialog/header/footer. `Section1`–`Section13` were updated; `Section14`–`Section16`, `Audience`, `MediaProvider`, `MediaSlot` and `MediaPreview` were added. The existing curriculum was expanded; none of the previous routes were removed. The inline SVG and original CSS were synchronized; v4 provides no actual photos, videos, external fonts or media assets. A local extraction script produces the static section components and v4 data without changing the reference HTML.

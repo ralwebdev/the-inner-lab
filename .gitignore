@@ -4,4 +4,5 @@ frontend/.env
 frontend/.env.*
 !frontend/.env.example
 frontend/v4-*.png
+frontend/v6-*.png
 *.log

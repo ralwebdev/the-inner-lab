@@ -1,5 +1,7 @@
 # v4 parity report
 
+> Subsequent update: see [the v6a parity report](inner-lab-v6a-parity-report.md) for the current implementation.
+
 Status assesses the implemented feature against the source; only the initial viewport has been visually compared. Headless Chrome screenshots at 375×900, 768×900, 1280×900 and 1920×900 were captured for both pages and each matching pair had identical SHA-256 hashes. This does not verify lower page sections, overflow, interactions, console output or all responsive states.
 
 | Section / Feature | HTML Reference | React Implementation | Status | Remarks |
