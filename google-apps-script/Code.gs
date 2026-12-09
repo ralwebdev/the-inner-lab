@@ -1,6 +1,8 @@
 // Set SPREADSHEET_ID in Project Settings > Script properties before deployment.
 const SHEET_NAME = 'Enquiries';
-const HEADERS = ['Submitted at (UTC)', 'Name', 'Email', 'Learning goal', 'Topic', 'Consent'];
+const LEGACY_HEADERS = ['Submitted at (UTC)', 'Name', 'Email', 'Learning goal', 'Topic', 'Consent'];
+const EXTRA_HEADERS = ['Mobile / WhatsApp', 'Profile', 'Membership preference'];
+const HEADERS = LEGACY_HEADERS.concat(EXTRA_HEADERS);
 
 // Run manually in the Apps Script editor to check setup without adding a row.
 function checkSheetConnection() {
@@ -30,13 +32,28 @@ function getEnquirySheet() {
   if (!spreadsheetId || !spreadsheetId.trim()) throw new Error('SPREADSHEET_ID is not configured');
   const spreadsheet = SpreadsheetApp.openById(spreadsheetId.trim());
   const sheet = spreadsheet.getSheetByName(SHEET_NAME) || spreadsheet.insertSheet(SHEET_NAME);
+  if (sheet.getMaxColumns() < HEADERS.length) {
+    sheet.insertColumnsAfter(sheet.getMaxColumns(), HEADERS.length - sheet.getMaxColumns());
+  }
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
   } else {
     const existing = sheet.getRange(1, 1, 1, HEADERS.length).getValues()[0];
-    if (HEADERS.some((header, index) => existing[index] !== header)) {
+    if (LEGACY_HEADERS.some((header, index) => existing[index] !== header)) {
       throw new Error('The Enquiries sheet has different headers; check row 1 before continuing.');
     }
+    // Add only missing new columns, and never overwrite a header or existing data.
+    const newColumns = sheet.getRange(1, LEGACY_HEADERS.length + 1, sheet.getLastRow(), EXTRA_HEADERS.length).getValues();
+    const missing = [];
+    EXTRA_HEADERS.forEach((header, index) => {
+      const current = existing[LEGACY_HEADERS.length + index];
+      if (current === header) return;
+      if (current !== '' || newColumns.some(row => row[index] !== '')) {
+        throw new Error('The Enquiries sheet has different headers or data in the new columns; check columns G to I before continuing.');
+      }
+      missing.push({ column: LEGACY_HEADERS.length + index + 1, header: header });
+    });
+    missing.forEach(item => sheet.getRange(1, item.column).setValue(item.header));
   }
   return sheet;
 }
@@ -46,11 +63,16 @@ function doPost(e) {
     const p = (e && e.parameter) || {};
     const name = String(p.name || '').trim();
     const email = String(p.email || '').trim();
-    const goal = String(p.goal || '').trim();
+    // New clients send the clean goal separately while keeping goal compatible
+    // with an older deployment that only knows the original six columns.
+    const goal = String(Object.prototype.hasOwnProperty.call(p, 'learningGoal') ? p.learningGoal : (p.goal || '')).trim();
     const course = String(p.course || '').trim();
+    const phone = String(p.phone || '').trim();
+    const role = String(p.role || '').trim();
+    const plan = String(p.plan || '').trim();
     if (!name || name.length > 200 || !email || email.length > 254 ||
         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || goal.length > 5000 ||
-        !course || course.length > 300 || p.consent !== 'yes') {
+        !course || course.length > 300 || phone.length > 25 || role.length > 100 || plan.length > 100 || p.consent !== 'yes') {
       return jsonResponse({ status: 'error', message: 'Please check your details and consent before submitting.' });
     }
 
@@ -58,7 +80,7 @@ function doPost(e) {
     lock.waitLock(10000);
     try {
       const sheet = getEnquirySheet();
-      sheet.appendRow([new Date().toISOString(), safeCell(name), safeCell(email), safeCell(goal), safeCell(course), 'Yes']);
+      sheet.appendRow([new Date().toISOString(), safeCell(name), safeCell(email), safeCell(goal), safeCell(course), 'Yes', safeCell(phone), safeCell(role), safeCell(plan)]);
     } finally {
       lock.releaseLock();
     }

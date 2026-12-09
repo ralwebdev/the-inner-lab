@@ -9,8 +9,9 @@ function LeadForm({ course, setDialog }) {
   async function submit(event) {
     event.preventDefault(); const form = new FormData(event.currentTarget);
     setSubmitting(true); setError('');
-    const goal = [form.get('goal').trim(), 'Profile: '+form.get('role'), form.get('phone')?.trim() ? 'Mobile / WhatsApp: '+form.get('phone').trim() : '', form.get('plan') ? 'Membership preference: '+form.get('plan') : ''].filter(Boolean).join('\n');
-    try { await submitEnquiry({ name: form.get('name').trim(), email: form.get('email').trim(), goal, course, consent: 'yes' }); setDialog({ type: 'saved' }); }
+    const learningGoal = form.get('goal').trim(); const phone = form.get('phone').trim(); const role = form.get('role'); const plan = form.get('plan') || '';
+    const goal = [learningGoal, 'Profile: '+role, phone ? 'Mobile / WhatsApp: '+phone : '', plan ? 'Membership preference: '+plan : ''].filter(Boolean).join('\n');
+    try { await submitEnquiry({ name: form.get('name').trim(), email: form.get('email').trim(), goal, learningGoal, phone, role, plan, course, consent: 'yes' }); setDialog({ type: 'saved' }); }
     catch (err) { setError(err.message || 'Unable to submit your interest. Please try again.'); }
     finally { setSubmitting(false); }
   }

@@ -19,7 +19,7 @@ The denominator is 15 concrete feature groups: site navigation and hero (2); pat
 | Enquiries and access previews | 2 | 1 | 1 | 50% |
 | Total | 15 | 10 | 5 | 66.7% |
 
-Pending items are the complete v6a access-teaser presentation, remaining atlas card details, detailed exercise and crossroads regression, and exact discovery-profile registration behavior. Existing worksheet downloads intentionally remain public, rather than adopting the reference's new local gate. The reference's local registration was replaced with the established Sheets request; the existing sheet contract is preserved by storing profile, optional phone and membership preference in the learning-goal field. This changes where those values appear, not the Sheet's columns. No private reflection or quiz answer is sent. Inline registration submits the selected preview topic and unlocks access only on a successful response; a browser-stored flag is not tamper-resistant.
+Pending items are the complete v6a access-teaser presentation, remaining atlas card details, detailed exercise and crossroads regression, and exact discovery-profile registration behavior. Existing worksheet downloads intentionally remain public, rather than adopting the reference's new local gate. The reference's local registration was replaced with the established Sheets request. The updated Apps Script adds separate columns for profile, optional phone and membership preference, and accepts the previous request format. Earlier entries with combined details remain unchanged in the learning-goal field. No private reflection or quiz answer is sent. Inline registration submits the selected preview topic and unlocks access only on a successful response; a browser-stored flag is not tamper-resistant.
 
 ## Verification
 
